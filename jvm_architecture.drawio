@@ -1,0 +1,213 @@
+<mxfile host="65bd71144e">
+    <diagram name="JVM架构详细版" id="jvm-arch-detail">
+        <mxGraphModel dx="1460" dy="619" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1400" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="JVM 架构详细图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="450" y="20" width="300" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="classloader-system" value="类加载子系统 (Class Loader Subsystem)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontColor=#000000;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="70" width="1080" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="bootstrap-cl" value="Bootstrap&#10;ClassLoader" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#36393d;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="100" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="extension-cl" value="Extension&#10;ClassLoader" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#36393d;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="220" y="100" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="app-cl" value="Application&#10;ClassLoader" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#36393d;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="360" y="100" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="custom-cl" value="Custom&#10;ClassLoader" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#36393d;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="500" y="100" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="runtime-area" value="运行时数据区 (Runtime Data Area)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontColor=#000000;align=left;verticalAlign=top;" vertex="1" parent="1">
+                    <mxGeometry x="60" y="170" width="1080" height="380" as="geometry"/>
+                </mxCell>
+                <mxCell id="heap" value="堆 (Heap) - 线程共享 | 基于Region的内存管理（G1/ZGC）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5f4e6;strokeColor=#82b366;fontColor=#000000;fontStyle=1;align=left;verticalAlign=top;fontSize=10;" vertex="1" parent="1">
+                    <mxGeometry x="80" y="200" width="520" height="330" as="geometry"/>
+                </mxCell>
+
+                <!-- Region网格 -->
+                <mxCell id="region1" value="Region&#10;Eden" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffcc;strokeColor=#d6b656;fontColor=#000000;fontSize=8;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="230" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="region2" value="Region&#10;Eden" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffcc;strokeColor=#d6b656;fontColor=#000000;fontSize=8;" vertex="1" parent="1">
+                    <mxGeometry x="155" y="230" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="region3" value="Region&#10;Survivor" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ccffcc;strokeColor=#82b366;fontColor=#000000;fontSize=8;" vertex="1" parent="1">
+                    <mxGeometry x="210" y="230" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="region4" value="Region&#10;Old" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#b85450;fontColor=#000000;fontSize=8;" vertex="1" parent="1">
+                    <mxGeometry x="265" y="230" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="region5" value="Region&#10;Old" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#b85450;fontColor=#000000;fontSize=8;" vertex="1" parent="1">
+                    <mxGeometry x="320" y="230" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="region6" value="Region&#10;Humongous" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#000000;fontSize=7;" vertex="1" parent="1">
+                    <mxGeometry x="375" y="230" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="region7" value="Region&#10;Free" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#000000;fontSize=8;" vertex="1" parent="1">
+                    <mxGeometry x="430" y="230" width="50" height="50" as="geometry"/>
+                </mxCell>
+
+                <!-- Eden Region详细展开 -->
+                <mxCell id="eden-detail" value="Eden Region 详细结构" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffcc;strokeColor=#d6b656;fontColor=#000000;fontStyle=1;align=left;verticalAlign=top;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="100" y="290" width="380" height="230" as="geometry"/>
+                </mxCell>
+
+                <!-- TLAB1 -->
+                <mxCell id="tlab1" value="TLAB1 (线程1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#d6b656;fontColor=#000000;fontStyle=1;align=left;verticalAlign=top;fontSize=8;" vertex="1" parent="1">
+                    <mxGeometry x="110" y="315" width="110" height="195" as="geometry"/>
+                </mxCell>
+                <mxCell id="obj1" value="对象1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6ffe6;strokeColor=#82b366;fontColor=#000000;fontSize=7;align=left;verticalAlign=top;" vertex="1" parent="1">
+                    <mxGeometry x="115" y="335" width="100" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="obj1-header" value="对象头" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontColor=#000000;fontSize=6;" vertex="1" parent="1">
+                    <mxGeometry x="120" y="350" width="90" height="15" as="geometry"/>
+                </mxCell>
+                <mxCell id="obj1-data" value="实例数据" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0fff0;strokeColor=#82b366;fontColor=#000000;fontSize=6;" vertex="1" parent="1">
+                    <mxGeometry x="120" y="370" width="90" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="obj1-padding" value="对齐" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#000000;fontSize=6;" vertex="1" parent="1">
+                    <mxGeometry x="120" y="405" width="90" height="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="obj2" value="对象2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6ffe6;strokeColor=#82b366;fontColor=#000000;fontSize=7;" vertex="1" parent="1">
+                    <mxGeometry x="115" y="425" width="100" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="tlab1-free" value="空闲空间" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#000000;fontSize=7;" vertex="1" parent="1">
+                    <mxGeometry x="115" y="475" width="100" height="30" as="geometry"/>
+                </mxCell>
+
+                <!-- TLAB2 -->
+                <mxCell id="tlab2" value="TLAB2 (线程2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#d6b656;fontColor=#000000;fontStyle=1;align=left;verticalAlign=top;fontSize=8;" vertex="1" parent="1">
+                    <mxGeometry x="230" y="315" width="110" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="obj3" value="对象3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6ffe6;strokeColor=#82b366;fontColor=#000000;fontSize=7;" vertex="1" parent="1">
+                    <mxGeometry x="235" y="335" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="tlab2-free" value="空闲空间" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#000000;fontSize=7;" vertex="1" parent="1">
+                    <mxGeometry x="235" y="390" width="100" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- TLAB3 -->
+                <mxCell id="tlab3" value="TLAB3 (线程3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#d6b656;fontColor=#000000;fontStyle=1;align=left;verticalAlign=top;fontSize=8;" vertex="1" parent="1">
+                    <mxGeometry x="230" y="425" width="110" height="85" as="geometry"/>
+                </mxCell>
+                <mxCell id="obj4" value="对象4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6ffe6;strokeColor=#82b366;fontColor=#000000;fontSize=7;" vertex="1" parent="1">
+                    <mxGeometry x="235" y="445" width="100" height="35" as="geometry"/>
+                </mxCell>
+                <mxCell id="tlab3-free" value="空闲" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#000000;fontSize=7;" vertex="1" parent="1">
+                    <mxGeometry x="235" y="485" width="100" height="20" as="geometry"/>
+                </mxCell>
+
+                <!-- 共享分配区 -->
+                <mxCell id="shared-area" value="共享分配区" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#000000;fontSize=8;" vertex="1" parent="1">
+                    <mxGeometry x="350" y="315" width="120" height="195" as="geometry"/>
+                </mxCell>
+
+                <!-- Class对象和字符串常量池 -->
+                <mxCell id="class-obj-heap" value="Class对象&#10;(java.lang.Class)&#10;JDK8+存储在堆中" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ccffff;strokeColor=#0099cc;fontColor=#000000;fontSize=9;fontStyle=1" vertex="1" parent="1">
+                    <mxGeometry x="490" y="230" width="90" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="string-pool-heap" value="字符串常量池&#10;(String Pool)&#10;JDK7+存储在堆中" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ccffff;strokeColor=#0099cc;fontColor=#000000;fontSize=9;fontStyle=1" vertex="1" parent="1">
+                    <mxGeometry x="490" y="290" width="90" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="metaspace" value="方法区/元空间 (Metaspace) - 线程共享" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5f4e6;strokeColor=#82b366;fontColor=#000000;fontStyle=1;align=left;verticalAlign=top;" vertex="1" parent="1">
+                    <mxGeometry x="620" y="200" width="250" height="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="class-meta" value="类元信息 (Class Metadata)&#10;类结构、字段、方法、接口" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6ffe6;strokeColor=#82b366;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+                    <mxGeometry x="630" y="230" width="230" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="runtime-pool" value="运行时常量池&#10;(Runtime Constant Pool)&#10;字面量、符号引用" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6ffe6;strokeColor=#82b366;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+                    <mxGeometry x="630" y="300" width="230" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="static-vars" value="静态变量&#10;(Static Variables)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6ffe6;strokeColor=#82b366;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+                    <mxGeometry x="630" y="370" width="110" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="jit-code" value="JIT编译后代码" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6ffe6;strokeColor=#82b366;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+                    <mxGeometry x="750" y="370" width="110" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="vm-stack" value="虚拟机栈 (VM Stack) - 线程私有" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#000000;fontStyle=1;align=left;verticalAlign=top;" vertex="1" parent="1">
+                    <mxGeometry x="890" y="200" width="120" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="stack-frame" value="栈帧 (Stack Frame)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#d6b656;fontColor=#000000;fontSize=10;fontStyle=1;align=left;verticalAlign=top;" vertex="1" parent="1">
+                    <mxGeometry x="900" y="230" width="100" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="local-vars" value="局部变量表" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffcf0;strokeColor=#d6b656;fontColor=#000000;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="910" y="255" width="80" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="operand-stack" value="操作数栈" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffcf0;strokeColor=#d6b656;fontColor=#000000;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="910" y="290" width="80" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="dynamic-link" value="动态链接" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffcf0;strokeColor=#d6b656;fontColor=#000000;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="910" y="325" width="80" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="return-addr" value="返回地址" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffcf0;strokeColor=#d6b656;fontColor=#000000;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="910" y="360" width="80" height="25" as="geometry"/>
+                </mxCell>
+                <mxCell id="native-stack" value="本地方法栈&#10;(Native Method Stack)&#10;线程私有" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="1020" y="200" width="120" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="pc" value="程序计数器&#10;(Program Counter)&#10;线程私有&#10;当前线程执行的字节码行号" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#000000;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="1020" y="310" width="120" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="execution-engine" value="执行引擎 (Execution Engine)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontColor=#000000;align=left;verticalAlign=top;" vertex="1" parent="1">
+                    <mxGeometry x="60" y="570" width="1080" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="interpreter" value="解释器&#10;(Interpreter)&#10;逐行解释执行" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="80" y="600" width="120" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="jit" value="JIT编译器 (Just-In-Time Compiler)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#000000;fontStyle=1;align=left;verticalAlign=top;" vertex="1" parent="1">
+                    <mxGeometry x="220" y="600" width="280" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="c1-compiler" value="C1编译器&#10;(Client Compiler)&#10;快速编译" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff0e6;strokeColor=#d79b00;fontColor=#000000;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="230" y="630" width="120" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="c2-compiler" value="C2编译器&#10;(Server Compiler)&#10;深度优化" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff0e6;strokeColor=#d79b00;fontColor=#000000;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="370" y="630" width="120" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="gc" value="垃圾回收器 (Garbage Collector)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#000000;fontStyle=1;align=left;verticalAlign=top;" vertex="1" parent="1">
+                    <mxGeometry x="520" y="600" width="600" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="serial-gc" value="Serial GC&#10;单线程" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff0e6;strokeColor=#d79b00;fontColor=#000000;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="530" y="630" width="80" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="parallel-gc" value="Parallel GC&#10;多线程" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff0e6;strokeColor=#d79b00;fontColor=#000000;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="620" y="630" width="80" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="cms-gc" value="CMS GC&#10;并发标记清除" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff0e6;strokeColor=#d79b00;fontColor=#000000;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="710" y="630" width="90" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="g1-gc" value="G1 GC&#10;分区回收" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff0e6;strokeColor=#d79b00;fontColor=#000000;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="810" y="630" width="80" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="zgc" value="ZGC&#10;低延迟" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff0e6;strokeColor=#d79b00;fontColor=#000000;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="900" y="630" width="70" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="shenandoah" value="Shenandoah&#10;低停顿" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff0e6;strokeColor=#d79b00;fontColor=#000000;fontSize=9;" vertex="1" parent="1">
+                    <mxGeometry x="980" y="630" width="130" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="jni" value="本地方法接口 (JNI - Java Native Interface)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="60" y="740" width="1080" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="native-lib" value="本地方法库 (Native Method Libraries - C/C++)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+                    <mxGeometry x="60" y="800" width="1080" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="classloader-system" target="runtime-area">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="runtime-area" target="execution-engine">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="execution-engine" target="jni">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="jni" target="native-lib">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

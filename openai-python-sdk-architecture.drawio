@@ -1,0 +1,268 @@
+<mxfile host="65bd71144e">
+    <diagram name="OpenAI Python SDK Architecture" id="openai-python-sdk-architecture">
+        <mxGraphModel dx="1160" dy="568" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="evolution-arrow" value="" style="endArrow=classic;html=1;strokeWidth=3;strokeColor=#FF6B6B;fontSize=16;" parent="1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="40" y="105" as="sourcePoint"/>
+                        <mxPoint x="1680" y="105" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="title" value="OpenAI Python SDK Architecture: Client, Resources, Streaming, Realtime" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1" parent="1" vertex="1">
+                    <mxGeometry x="420" y="40" width="860" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="stage1" value="Stage 1: Client Entry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1" parent="1" vertex="1">
+                    <mxGeometry x="40" y="90" width="230" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="stage2" value="Stage 2: Resource Facades" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1" parent="1" vertex="1">
+                    <mxGeometry x="330" y="90" width="280" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="stage3" value="Stage 3: Platform Workflows" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1" parent="1" vertex="1">
+                    <mxGeometry x="700" y="90" width="360" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="stage4" value="Stage 4: Streaming + Realtime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1" parent="1" vertex="1">
+                    <mxGeometry x="1140" y="90" width="380" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="base-client" value="&lt;b&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;/b&gt;&lt;br&gt;SyncAPIClient / AsyncAPIClient&lt;br&gt;------------&lt;br&gt;- base_url: str&lt;br&gt;- timeout / max_retries&lt;br&gt;- http_client: httpx&lt;br&gt;------------&lt;br&gt;+ get(), post(), delete()&lt;br&gt;+ copy() / with_options()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="150" width="240" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="openai" value="&lt;b&gt;OpenAI&lt;/b&gt;&lt;br&gt;------------&lt;br&gt;- api_key / organization&lt;br&gt;- project / webhook_secret&lt;br&gt;------------&lt;br&gt;+ responses, chat, ...&lt;br&gt;+ with_raw_response" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="340" width="120" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="async-openai" value="&lt;b&gt;AsyncOpenAI&lt;/b&gt;&lt;br&gt;------------&lt;br&gt;- async api_key provider&lt;br&gt;- mirrored async tree&lt;br&gt;------------&lt;br&gt;+ await-friendly APIs&lt;br&gt;+ with_streaming_response" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="160" y="340" width="120" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="resource-base" value="&lt;b&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;/b&gt;&lt;br&gt;SyncAPIResource / AsyncAPIResource&lt;br&gt;------------&lt;br&gt;- _client: OpenAI | AsyncOpenAI&lt;br&gt;------------&lt;br&gt;+ _get(), _post(), _delete()&lt;br&gt;+ _get_api_list()&lt;br&gt;+ wrapper prefixes" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="150" width="260" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="2" style="edgeStyle=none;html=1;" edge="1" parent="1" source="responses" target="typed-support">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="responses" value="&lt;b&gt;Responses&lt;/b&gt;&lt;br&gt;------------&lt;br&gt;- input_items&lt;br&gt;- input_tokens&lt;br&gt;------------&lt;br&gt;+ create()&lt;br&gt;+ retrieve() / cancel()&lt;br&gt;+ stream=True -&gt; SSE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="330" y="370" width="200" height="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="chat" value="&lt;b&gt;Chat&lt;/b&gt;&lt;br&gt;------------&lt;br&gt;- completions&lt;br&gt;------------&lt;br&gt;+ chat.completions.create()&lt;br&gt;+ raw / streaming wrappers" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="550" y="370" width="170" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="typed-support" value="&lt;b&gt;Typed SDK Surface&lt;/b&gt;&lt;br&gt;------------&lt;br&gt;- TypedDict request params&lt;br&gt;- Pydantic response models&lt;br&gt;- auto-pagination for list()&lt;br&gt;------------&lt;br&gt;Editor autocomplete + validation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="330" y="610" width="260" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="vectorstores" value="&lt;b&gt;VectorStores&lt;/b&gt;&lt;br&gt;------------&lt;br&gt;- files&lt;br&gt;- file_batches&lt;br&gt;------------&lt;br&gt;+ create(), list()&lt;br&gt;+ search()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="150" width="200" height="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="fine-tuning" value="&lt;b&gt;FineTuning&lt;/b&gt;&lt;br&gt;------------&lt;br&gt;- jobs&lt;br&gt;- checkpoints&lt;br&gt;- alpha&lt;br&gt;------------&lt;br&gt;+ jobs.list()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="950" y="150" width="200" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="beta" value="&lt;b&gt;Beta&lt;/b&gt;&lt;br&gt;------------&lt;br&gt;- assistants&lt;br&gt;- threads&lt;br&gt;- chatkit / realtime&lt;br&gt;------------&lt;br&gt;Experimental / preview surface" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="390" width="200" height="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="ops" value="&lt;b&gt;Conversations / Uploads / Batches&lt;/b&gt;&lt;br&gt;------------&lt;br&gt;- items / parts&lt;br&gt;- async job execution&lt;br&gt;------------&lt;br&gt;+ create(), update(), cancel()&lt;br&gt;+ upload_file_chunked()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="950" y="390" width="230" height="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="other-resources" value="&lt;b&gt;Other top-level namespaces&lt;/b&gt;&lt;br&gt;files, embeddings, audio, images, models,&lt;br&gt;moderations, webhooks, evals, containers,&lt;br&gt;skills, videos and more" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="620" width="460" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="realtime" value="&lt;b&gt;Realtime&lt;/b&gt;&lt;br&gt;------------&lt;br&gt;- client_secrets&lt;br&gt;- calls&lt;br&gt;------------&lt;br&gt;+ connect()&lt;br&gt;+ text / audio / function calling&lt;br&gt;+ WebSocket event API" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="1230" y="150" width="240" height="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="wrappers" value="&lt;b&gt;&amp;lt;&amp;lt;pattern&amp;gt;&amp;gt;&lt;/b&gt;&lt;br&gt;Raw / Streaming Wrappers&lt;br&gt;------------&lt;br&gt;- OpenAIWithRawResponse&lt;br&gt;- OpenAIWithStreamedResponse&lt;br&gt;- ResponsesWithStreamingResponse&lt;br&gt;------------&lt;br&gt;Raw httpx response or lazy body access" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="1230" y="400" width="240" height="160" as="geometry"/>
+                </mxCell>
+                <mxCell id="stream-core" value="&lt;b&gt;Stream / AsyncStream&lt;/b&gt;&lt;br&gt;------------&lt;br&gt;Server-Sent Events (SSE)&lt;br&gt;iterator over response events" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="1230" y="620" width="240" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="rt-conn" value="&lt;b&gt;RealtimeConnectionManager&lt;/b&gt;&lt;br&gt;------------&lt;br&gt;session.update()&lt;br&gt;conversation.item.create()&lt;br&gt;iterate client/server events" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;verticalAlign=top;spacingLeft=10;" parent="1" vertex="1">
+                    <mxGeometry x="1490" y="620" width="240" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="inherit1" value="" style="endArrow=block;endFill=0;endSize=12;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" parent="1" source="openai" target="base-client" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="80" y="340" as="sourcePoint"/>
+                        <mxPoint x="120" y="280" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="inherit2" value="" style="endArrow=block;endFill=0;endSize=12;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" parent="1" source="async-openai" target="base-client" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="220" y="340" as="sourcePoint"/>
+                        <mxPoint x="180" y="280" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="compose1" value="exposes" style="endArrow=diamondThin;endFill=1;endSize=12;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="openai" target="resource-base" edge="1">
+                    <mxGeometry width="160" relative="1" as="geometry">
+                        <mxPoint x="140" y="380" as="sourcePoint"/>
+                        <mxPoint x="350" y="220" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="compose2" value="mirrors" style="endArrow=diamondThin;endFill=0;endSize=12;html=1;dashed=1;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" parent="1" source="async-openai" target="resource-base" edge="1">
+                    <mxGeometry width="160" relative="1" as="geometry">
+                        <mxPoint x="280" y="440" as="sourcePoint"/>
+                        <mxPoint x="350" y="260" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="inherit3" value="" style="endArrow=block;endFill=0;endSize=12;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.35;entryY=1;entryDx=0;entryDy=0;" parent="1" source="responses" target="resource-base" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="430" y="370" as="sourcePoint"/>
+                        <mxPoint x="430" y="300" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="inherit4" value="" style="endArrow=block;endFill=0;endSize=12;html=1;exitX=0.45;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" parent="1" source="chat" target="resource-base" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="620" y="370" as="sourcePoint"/>
+                        <mxPoint x="530" y="300" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="inherit5" value="" style="endArrow=block;endFill=0;endSize=12;html=1;exitX=0;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" parent="1" source="vectorstores" target="resource-base" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="720" y="220" as="sourcePoint"/>
+                        <mxPoint x="610" y="180" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="inherit6" value="" style="endArrow=block;endFill=0;endSize=12;html=1;exitX=0;exitY=0.6;exitDx=0;exitDy=0;entryX=1;entryY=0.45;entryDx=0;entryDy=0;" parent="1" source="fine-tuning" target="resource-base" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="950" y="240" as="sourcePoint"/>
+                        <mxPoint x="610" y="220" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="inherit7" value="" style="endArrow=block;endFill=0;endSize=12;html=1;exitX=0;exitY=0.2;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" parent="1" source="beta" target="resource-base" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="720" y="420" as="sourcePoint"/>
+                        <mxPoint x="610" y="260" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="inherit8" value="" style="endArrow=block;endFill=0;endSize=12;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.85;entryDx=0;entryDy=0;" parent="1" source="ops" target="resource-base" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="950" y="470" as="sourcePoint"/>
+                        <mxPoint x="610" y="280" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="inherit9" value="" style="endArrow=block;endFill=0;endSize=12;html=1;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.05;entryDx=0;entryDy=0;" parent="1" source="realtime" target="resource-base" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="1230" y="210" as="sourcePoint"/>
+                        <mxPoint x="610" y="160" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="compose3" value="typed" style="endArrow=diamondThin;endFill=0;endSize=12;html=1;dashed=1;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" parent="1" source="responses" target="typed-support" edge="1">
+                    <mxGeometry width="160" relative="1" as="geometry">
+                        <mxPoint x="380" y="560" as="sourcePoint"/>
+                        <mxPoint x="420" y="610" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="compose4" value="typed" style="endArrow=diamondThin;endFill=0;endSize=12;html=1;dashed=1;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" parent="1" source="chat" target="typed-support" edge="1">
+                    <mxGeometry width="160" relative="1" as="geometry">
+                        <mxPoint x="670" y="510" as="sourcePoint"/>
+                        <mxPoint x="540" y="610" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="compose5" value="list()" style="endArrow=diamondThin;endFill=0;endSize=12;html=1;dashed=1;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.4;entryDx=0;entryDy=0;" parent="1" source="vectorstores" target="typed-support" edge="1">
+                    <mxGeometry width="160" relative="1" as="geometry">
+                        <mxPoint x="760" y="320" as="sourcePoint"/>
+                        <mxPoint x="590" y="660" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="compose6" value="and more" style="endArrow=diamondThin;endFill=0;endSize=12;html=1;dashed=1;exitX=0.6;exitY=1;exitDx=0;exitDy=0;entryX=0.1;entryY=0;entryDx=0;entryDy=0;" parent="1" source="resource-base" target="other-resources" edge="1">
+                    <mxGeometry width="160" relative="1" as="geometry">
+                        <mxPoint x="500" y="300" as="sourcePoint"/>
+                        <mxPoint x="760" y="620" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="compose7" value="prefix wrappers" style="endArrow=diamondThin;endFill=1;endSize=12;html=1;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" parent="1" source="openai" target="wrappers" edge="1">
+                    <mxGeometry width="160" relative="1" as="geometry">
+                        <mxPoint x="140" y="470" as="sourcePoint"/>
+                        <mxPoint x="1230" y="450" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="compose8" value="stream=True" style="endArrow=diamondThin;endFill=1;endSize=12;html=1;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" parent="1" source="responses" target="stream-core" edge="1">
+                    <mxGeometry width="160" relative="1" as="geometry">
+                        <mxPoint x="530" y="510" as="sourcePoint"/>
+                        <mxPoint x="1230" y="660" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="compose9" value="lazy / SSE" style="endArrow=diamondThin;endFill=0;endSize=12;html=1;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="wrappers" target="stream-core" edge="1">
+                    <mxGeometry width="160" relative="1" as="geometry">
+                        <mxPoint x="1350" y="560" as="sourcePoint"/>
+                        <mxPoint x="1350" y="620" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="compose10" value="connect()" style="endArrow=diamondThin;endFill=1;endSize=12;html=1;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" parent="1" source="realtime" target="rt-conn" edge="1">
+                    <mxGeometry width="160" relative="1" as="geometry">
+                        <mxPoint x="1380" y="340" as="sourcePoint"/>
+                        <mxPoint x="1560" y="620" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="note1" value="Auth + transport config" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="520" width="180" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="note2" value="Cached resource namespaces" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="360" y="760" width="220" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="note3" value="Typed platform and data workflows" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="770" width="250" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="note4" value="SSE + WebSocket event handling" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="1240" y="770" width="250" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;dashed=1;" parent="1" vertex="1">
+                    <mxGeometry x="1450" y="790" width="280" height="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-title" value="&lt;b&gt;Legend&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;" parent="1" vertex="1">
+                    <mxGeometry x="1530" y="800" width="120" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend1" value="" style="endArrow=block;endFill=0;endSize=12;html=1;" parent="1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="1470" y="850" as="sourcePoint"/>
+                        <mxPoint x="1530" y="850" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend1-text" value="Inheritance (is-a)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+                    <mxGeometry x="1540" y="835" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend2" value="" style="endArrow=diamondThin;endFill=1;endSize=12;html=1;" parent="1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="1470" y="890" as="sourcePoint"/>
+                        <mxPoint x="1530" y="890" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend2-text" value="Composition / facade" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+                    <mxGeometry x="1540" y="875" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend3" value="" style="endArrow=diamondThin;endFill=0;endSize=12;html=1;dashed=1;" parent="1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="1470" y="930" as="sourcePoint"/>
+                        <mxPoint x="1530" y="930" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend3-text" value="Dependency / uses" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+                    <mxGeometry x="1540" y="915" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-evolution" value="" style="endArrow=classic;html=1;strokeWidth=2;strokeColor=#FF6B6B;" parent="1" edge="1">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="1470" y="970" as="sourcePoint"/>
+                        <mxPoint x="1530" y="970" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="legend-evolution-text" value="Evolution path" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+                    <mxGeometry x="1540" y="955" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend4" value="Abstract base" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="1470" y="1010" width="110" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend5" value="Concrete SDK" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+                    <mxGeometry x="1590" y="1010" width="110" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend6" value="Primary API" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+                    <mxGeometry x="1470" y="1050" width="110" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend7" value="Advanced / beta" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+                    <mxGeometry x="1590" y="1050" width="110" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend8" value="Streaming" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="1470" y="1090" width="110" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend9" value="Support / note" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+                    <mxGeometry x="1590" y="1090" width="110" height="30" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

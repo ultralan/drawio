@@ -1,0 +1,139 @@
+<mxfile host="65bd71144e">
+    <diagram name="RAG流程" id="rag-workflow">
+        <mxGraphModel dx="668" dy="419" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="RAG (检索增强生成) 工作流程 - 混合检索 + Rerank" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="30" width="500" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="offline-title" value="离线阶段" style="text;html=1;strokeColor=#000000;fillColor=#e1d5e7;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=14;fontStyle=1;strokeWidth=2;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="100" width="160" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="doc-collection" value="文档收集" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="150" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="doc-chunking" value="文档分块" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="100" y="210" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="embedding" value="向量化" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="270" width="100" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="es-index" value="ES 索引" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="160" y="270" width="100" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="vector-store" value="向量数据库" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="45" y="330" width="90" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="es-store" value="Elasticsearch" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="165" y="330" width="90" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="online-title" value="在线阶段" style="text;html=1;strokeColor=#000000;fillColor=#fff2cc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=14;fontStyle=1;strokeWidth=2;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="450" y="100" width="160" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="user-query" value="用户查询" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="150" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="query-process" value="查询处理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="210" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="vector-search" value="向量检索&lt;br&gt;(语义)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="410" y="280" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="keyword-search" value="关键词检索&lt;br&gt;(ES/BM25)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="530" y="280" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="hybrid-merge" value="混合检索合并&lt;br&gt;(RRF/加权)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="455" y="360" width="130" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="rerank" value="Rerank 重排序&lt;br&gt;(Cross-Encoder)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="455" y="440" width="130" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="top-results" value="Top-K 结果" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="520" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="prompt-build" value="构建提示词" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="580" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="llm-generate" value="LLM 生成" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="640" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="response" value="返回答案" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="700" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="doc-collection" target="doc-chunking" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="doc-chunking" target="embedding" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="doc-chunking" target="es-index" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="embedding" target="vector-store" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="es-index" target="es-store" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="user-query" target="query-process" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="query-process" target="vector-search" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="query-process" target="keyword-search" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="vector-search" target="hybrid-merge" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="keyword-search" target="hybrid-merge" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="hybrid-merge" target="rerank" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="rerank" target="top-results" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="top-results" target="prompt-build" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="prompt-build" target="llm-generate" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontColor=#000000;" parent="1" source="llm-generate" target="response" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-db1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#82b366;dashed=1;fontColor=#000000;" parent="1" source="vector-store" target="vector-search" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="arrow-db2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#82b366;dashed=1;fontColor=#000000;" parent="1" source="es-store" target="keyword-search" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="note-hybrid" value="混合检索策略：&lt;br&gt;• RRF (倒数排名融合)&lt;br&gt;• 加权融合&lt;br&gt;• 互补优势：语义+关键词" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;align=left;verticalAlign=top;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="280" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="note-rerank" value="Rerank 重排序：&lt;br&gt;• Cross-Encoder 模型&lt;br&gt;• BGE-Reranker&lt;br&gt;• Cohere Rerank&lt;br&gt;• 精准度提升 20-30%" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;align=left;verticalAlign=top;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="380" width="200" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="note-es" value="Elasticsearch：&lt;br&gt;• BM25 算法&lt;br&gt;• 全文检索&lt;br&gt;• 关键词匹配&lt;br&gt;• 倒排索引" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;align=left;verticalAlign=top;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="490" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="advantages" value="核心优势：&lt;br&gt;✓ 混合检索提升召回率&lt;br&gt;✓ Rerank 提升精准度&lt;br&gt;✓ 语义+关键词互补&lt;br&gt;✓ 适应多种查询场景" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;align=left;verticalAlign=top;fontStyle=1;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="720" y="100" width="200" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="note-vector" value="向量检索：&lt;br&gt;• 语义相似度&lt;br&gt;• 余弦距离&lt;br&gt;• ANN 算法" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;align=left;verticalAlign=top;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="620" y="370" width="140" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="note-dual" value="双路存储：&lt;br&gt;• 向量库：语义检索&lt;br&gt;• ES：关键词检索&lt;br&gt;• 并行查询" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;align=left;verticalAlign=top;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="135" y="440" width="140" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="note-workflow" value="检索流程：&lt;br&gt;1. 双路并行检索&lt;br&gt;2. 结果融合&lt;br&gt;3. Rerank 重排&lt;br&gt;4. 返回 Top-K" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;align=left;verticalAlign=top;fontColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="430" width="140" height="90" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

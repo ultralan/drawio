@@ -1,0 +1,122 @@
+<mxfile host="app.diagrams.net" modified="2026-03-05T02:13:53.244Z" agent="5.0" version="21.0.0" type="device">
+  <diagram name="MySQL架构" id="mysql-arch">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 客户端层 -->
+        <mxCell id="client1" value="客户端1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="100" y="40" width="100" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="client2" value="客户端2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="240" y="40" width="100" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="client3" value="客户端3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="380" y="40" width="100" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- 连接层 -->
+        <mxCell id="conn-layer" value="连接层&#xa;Connection Pool / Thread Handling&#xa;认证、授权、安全管理" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="540" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- 服务层 -->
+        <mxCell id="sql-layer" value="SQL层（服务层）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="80" y="220" width="540" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="parser" value="SQL解析器&#xa;Parser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="90" y="270" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="optimizer" value="查询优化器&#xa;Optimizer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="200" y="270" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="cache" value="查询缓存&#xa;Cache" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="310" y="270" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="executor" value="执行器&#xa;Executor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="420" y="270" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="binlog-server" value="Binlog&#xa;(二进制日志)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#cc0000;fontColor=#000000;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="530" y="270" width="90" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- 存储引擎层 -->
+        <mxCell id="engine-layer" value="存储引擎层" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="80" y="360" width="540" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="innodb" value="InnoDB&#xa;(默认引擎)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="90" y="410" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="redolog" value="Redo Log&#xa;(重做日志)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#cc0000;fontColor=#000000;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="90" y="470" width="90" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="undolog" value="Undo Log&#xa;(回滚日志)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffcccc;strokeColor=#cc0000;fontColor=#000000;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="90" y="520" width="90" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="myisam" value="MyISAM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="200" y="410" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="memory" value="Memory" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="310" y="410" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="archive" value="Archive" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="420" y="410" width="90" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- 文件系统层 -->
+        <mxCell id="file-layer" value="文件系统层" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="80" y="580" width="540" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="datafile" value="数据文件&#xa;(.ibd, .MYD)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="90" y="630" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="logfile" value="Redo Log文件&#xa;(ib_logfile)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="200" y="630" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="indexfile" value="索引文件&#xa;(.MYI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="310" y="630" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="binlog" value="Binlog文件&#xa;(mysql-bin)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="420" y="630" width="90" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="undofile" value="Undo Log文件&#xa;(ibdata/undo)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="530" y="630" width="90" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- 连接线 -->
+        <mxCell id="arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="client1" target="conn-layer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="client2" target="conn-layer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="client3" target="conn-layer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="conn-layer" target="sql-layer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="executor" target="engine-layer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="innodb" target="file-layer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#cc0000;strokeWidth=2;" edge="1" parent="1" source="binlog-server" target="binlog">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#cc0000;strokeWidth=2;" edge="1" parent="1" source="redolog" target="logfile">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#cc0000;strokeWidth=2;" edge="1" parent="1" source="undolog" target="undofile">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
